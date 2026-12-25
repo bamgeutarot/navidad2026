@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 cartitas de Navidad 🎄</title>
+<style>
+:root {
+  --bg:#fbf0ec;
+  --cream:#fff8ee;
+  --ink:#5a3a40;
+  --gold:#c9a24b;
+}
+* { box-sizing:border-box; margin:0; }
+body {
+  min-height:100vh;
+  padding:20px 14px 50px;
+  font-family:Georgia,serif;
+  color:var(--ink);
+  background:radial-gradient(ellipse at top,#fff,#f5dce0 60%,#fbf0ec);
+  overflow-x:hidden;
+}
+header {
+  text-align:center;
+  max-width:700px;
+  margin:20px auto 30px;
+}
+h1 {
+  font-size:clamp(1.8rem,5vw,2.8rem);
+  color:#8f4a5c;
+  font-style:italic;
+  font-weight:400;
+}
+.sub { margin-top:14px; line-height:1.7; }
+#count { margin-top:20px; }
+.prog {
+  max-width:320px;
+  height:7px;
+  margin:10px auto;
+  background:#f1d6da;
+  border-radius:9px;
+  overflow:hidden;
+}
+#pbar {
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#e9aeb9,#c9a24b);
+  transition:width .5s;
+}
+main {
+  max-width:950px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:20px 14px;
+}
+.slot {
+  border:0;
+  background:none;
+  padding:0;
+  cursor:pointer;
+  min-width:0;
+}
+.env {
+  position:relative;
+  width:100%;
+  aspect-ratio:3/2;
+  filter:drop-shadow(0 5px 7px #0002);
+  transition:transform .3s;
+}
+.slot:hover .env { transform:translateY(-5px); }
+.env div { position:absolute; }
+.back {
+  inset:0;
+  background:var(--c1);
+  border-radius:5px;
+}
+.front {
+  inset:0;
+  background:linear-gradient(160deg,var(--c2),var(--c1));
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+}
+.flap {
+  inset:0;
+  background:var(--c3);
+  clip-path:polygon(0 0,100% 0,50% 62%);
+  transform-origin:top;
+  transition:transform .7s;
+}
+.seal {
+  left:50%;
+  top:55%;
+  transform:translate(-50%,-50%);
+  width:25%;
+  aspect-ratio:1;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:#ffffff55;
+  border:2px solid #ffffff99;
+  font-size:1.2rem;
+  z-index:3;
+}
+.num {
+  bottom:7%;
+  left:0;
+  right:0;
+  text-align:center;
+  font-size:1.3rem;
+  color:#fff;
+  text-shadow:0 1px 4px #0008;
+  z-index:4;
+}
+.done .env { filter:drop-shadow(0 0 5px #c9a24b); }
+.done .seal { background:#c9a24b; }
+.big { grid-column:1/-1; width:min(100%,260px); justify-self:center; }
+
+/* COLORES */
+.c1 {--c1:#397b4b;--c2:#66a875;--c3:#a6d4a5;}
+.c2 {--c1:#6845a0;--c2:#9670c9;--c3:#c7a9e8;}
+.c3 {--c1:#d9aa32;--c2:#f2cf68;--c3:#f8e7a5;}
+.c4 {--c1:#d87532;--c2:#ed9857;--c3:#f8c08d;}
+.c5 {--c1:#d8759b;--c2:#efabc3;--c3:#f9d4e1;}
+.c6 {--c1:#3979bb;--c2:#72a5dc;--c3:#b6d5f1;}
+.c7 {--c1:#59b8d2;--c2:#8bd5e5;--c3:#c5edf4;}
+.c8 {--c1:#825b43;--c2:#ac8266;--c3:#d7bba0;}
+.c9 {--c1:#b8323e;--c2:#df6871;--c3:#f3a1a4;}
+.c10 {--c1:#269c94;--c2:#64c5ba;--c3:#a6e6dc;}
+.c11 {--c1:#702c43;--c2:#a34d68;--c3:#d18ba0;}
+.c12 {--c1:#a8cda0;--c2:#c9e4bd;--c3:#e4f1d9;}
+.c13 {--c1:#e4a36b;--c2:#f2c394;--c3:#f9dfbd;}
+.c14 {--c1:#6e8d9e;--c2:#9eb9c7;--c3:#d2e0e7;}
+.c15 {--c1:#aa80b5;--c2:#c9a5d1;--c3:#e9d7ed;}
+.c16 {--c1:#bd9b45;--c2:#ddc36d;--c3:#f0e2a9;}
+.c17 {--c1:#5d8b6a;--c2:#90b99a;--c3:#c4dfc8;}
+.c18 {--c1:#cb7180;--c2:#e6a0aa;--c3:#f4ccd0;}
+.c19 {--c1:#5576a7;--c2:#8ca8d0;--c3:#c5d6ed;}
+.c20 {--c1:#8a775c;--c2:#b9a485;--c3:#e0d0b5;}
+.c21 {--c1:#bd8653;--c2:#dbad7d;--c3:#f1d2ae;}
+.c22 {--c1:#7b9d8b;--c2:#a8c9b6;--c3:#d5e8d9;}
+.c23 {--c1:#bd668f;--c2:#dc96b6;--c3:#f0c5d9;}
+.c24 {--c1:#7773a8;--c2:#a5a1cf;--c3:#d5d2ed;}
+.c25 {--c1:#c39c42;--c2:#e6c56f;--c3:#f8e8b2;}
+
+/* VENTANA */
+#ov {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:none;
+  place-items:center;
+  padding:15px;
+  background:#40232abf;
+  backdrop-filter:blur(5px);
+}
+#ov.on { display:grid; }
+.panel {
+  width:min(100%,520px);
+  max-height:90vh;
+  overflow:auto;
+  background:var(--cream);
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 20px 60px #0005;
+}
+.panel h2 {
+  color:#8f4a5c;
+  font-weight:400;
+  font-style:italic;
+  margin-bottom:15px;
+}
+.panel input {
+  width:100%;
+  padding:13px;
+  border:1px solid #d9a7b2;
+  border-radius:9px;
+  font:inherit;
+  margin:15px 0;
+  text-align:center;
+}
+.action {
+  padding:11px 23px;
+  border:0;
+  border-radius:30px;
+  background:#c97b8c;
+  color:white;
+  font:inherit;
+  cursor:pointer;
+  margin:5px;
+}
+#letter {
+  display:none;
+  text-align:left;
+  line-height:1.8;
+  font-family:Georgia,serif;
+}
+#letter.show { display:block; }
+#letter h2 { text-align:center; }
+#letter p { margin:12px 0; }
+#signature { text-align:right; font-style:italic; }
+#error { color:#b8323e; min-height:22px; }
+footer {
+  text-align:center;
+  margin:45px 0 0;
+  opacity:.65;
+}
+@media(max-width:650px) {
+  main { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 10px; }
+  .big { grid-column:1/-1; }
+  .panel { padding:22px 17px; }
+}
+@media(max-width:370px) {
+  main { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* AVISO PARA CURIOSOS */
+#prank {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#24151be8;
+  place-items:center;
+  padding:22px;
+}
+
+#prank.on {
+  display:grid;
+  animation:prankIn .35s ease;
+}
+
+.prank-box {
+  width:min(100%,380px);
+  background:#fff8ee;
+  border:3px solid #c9a24b;
+  border-radius:18px;
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:0 15px 50px #0007;
+  animation:prankShake .4s ease;
+}
+
+.prank-box h2 {
+  color:#8f4a5c;
+  margin-bottom:15px;
+  font-size:1.5rem;
+}
+
+.prank-box p {
+  line-height:1.7;
+  margin-bottom:18px;
+}
+
+@keyframes prankIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+
+@keyframes prankShake {
+  25% {transform:translateX(-5px)}
+  75% {transform:translateX(5px)}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>25 días, 25 regalos que me dio el universo 🎄</h1>
+<p class="sub">Cada sobre guarda una pequeña sorpresa. Busca el color que te corresponde e introducí tu contraseña para descubrir tu cartita. 💌</p>
+<p id="count">0 de 25 cartas abiertas</p>
+<div class="prog"><i id="pbar"></i></div>
+</header>
+
+<main id="grid"></main>
+
+<footer>Hecho con mucho cariño por Candy. 💗</footer>
+
+<div id="ov">
+  <div class="panel">
+    <div id="passwordScreen">
+      <h2>Un cálido secreto 💌</h2>
+      <p>Introducí la canción que amo que te dí para abrir tu sobre. No hagas la travesura de intentar espiar otras cartas o intentalo si te atreves a adivinar.</p>
+      <input id="pass" type="password" placeholder="Tu contraseña" autocomplete="off">
+      <p id="error"></p>
+      <button class="action" id="unlock">Abrir mi cartita</button>
+      <button class="action" id="cancel">Volver</button>
+    </div>
+
+    <article id="letter">
+      <p id="date"></p>
+      <h2 id="title"></h2>
+      <div id="body"></div>
+      <p id="signature"></p>
+      <button class="action" id="close">Cerrar cartita</button>
+    </article>
+  </div>
+</div>
+
+<div id="prank">
+  <div class="prank-box">
+    <h2>🚨 ¡ALTO AHÍ! 🎄</h2>
+    <p id="prankMessage"></p>
+    <button class="action" id="prankClose">
+      Prometo portarme bien 🤚
+    </button>
+  </div>
+</div>
+<script>
+// ============================================
+// CONFIGURACIÓN DE LOS 25 SOBRES
+// ============================================
+
+// Las canciones deben estar en la misma carpeta que este HTML.
+// No se muestran los nombres de las canciones ni de las personas.
+
+const CARTAS = [
+  {
+    clave: "wellneverchange",
+    cancion: "songofthestars.mp3",
+    titulo: "Para quien ilumina tanto como el sol",
+    texto: [
+      "En esta hermosa navidad te deseo algo más significativo que un regalo, deseo que nunca te falten motivos para sonreír, para ser feliz, para disfrutar de la vida y que tu corazón que está lleno de ilusión y de sueños, te dirija hacia estos incluso en los días donde la tormenta o las nubes te persigan, para que recuerdes toda la luz y potencial que tenes dentro tuyo. ",
+      "Ojalá nunca olvides que tenes esa manera tan única y especial de iluminar todos los lugares por donde caminas, que haces los días más cálidos y que dejas magia en las personas que son afortunadas de conocerte. Hay seres humanos que brillan sin darse cuenta y que hacen el mundo uno más amable siendo quienes son, y vos, cami, sos una de esas personas que te convertis en un refugio sin proponértelo. Espero de todo corazón que siempre mires la vida con asombro, con esa niña interior que encuentra la belleza en los pequeños detalles y que se emociona de mirar el horizonte, que sigas persiguiendo tus sueños y atreviéndote a todo eso que alguna vez imaginaste y creías que era imposible de alcanzar.",
+      "Podes siempre empezar de nuevo y si decaes quiero que sepas que voy a estar ahí para sostenerte y ayudarte a levantarte de nuevo, y si pudiera pedirle al universo un deseo referido a tu existencia, sería que esa luz que compartis te regrese multiplicada, que puedas tener amaneceres llenos de posibilidades y de oportunidades, que nunca dudes de lo valiosa que sos, que tus noches sean tranquilas en los que tus sueños encuentren su hogar y que las personas que vayas conociendo te sepan cuidar con la misma ternura que cuidas a los demás.",
+      "No todos los días necesitas ser fuerte o genial, podes respirar y confiar en el camino, está bien tomarse descansos, ¿si?. Que esta navidad te abrace con calidez y que el próximo año comience con la luz que mereces para que el sol te acompañe en los días grises y el cielo lleno de estrellas te recuerde la infinidad de cosas maravillosas y oportunidades que tenes por vivir. Gracias por tu hermosa amistad, por ser una de esas pequeñas, pero grandes maravillas que la vida me regaló y sobre todo, comprendas que nunca dejes de brillar, no porque el mundo necesite exactamente de tu luz, pero porque mereces vivir una vida en la que no batalles para sobrevivir, mereces una en la que vos misma podes disfrutar de sentirte vida. Gracias por haber nacido y seguir respirando, sos un hermoso regalo del universo.",
+      "Con muchísimo amor y cariño, Candy te desea una dulce navidad y un próspero año nuevo. Por más festividades juntas donde nos apoyamos mutuamente, sosteniendo la mano de la otra y celebrando nuestros logros."
+    ]
+  },
+  {
+    clave: "miracle",
+    cancion: "songofthestars.mp3",
+    titulo: "Que suerte tuve de haberte conocido",
+    texto: [
+      "Entre tantos caminos que fui tomando y personas que conocí, me alegra muchísimo que nuestras vidas hayan coincidido incluso en la distancia. No te digo tan seguido lo mucho que agradezco de tenerte en mi vida, ya vamos 8 años de amistad y aunque la distancia no nos permita compartir momentos como nos gustaría, me hace feliz saber que nos tenemos la una a la otra. No sé si tenes idea de lo especial que sos para mí, literal sos el amor de mi vida en amistad porque admiro muchísimo tu corazón, tu manera de hacerme sentir acompañada, tu apoyo, tu carisma, tu forma de ser y ojalá nunca te falten motivos para ser feliz, para sonreír y que siempre tengas amor para recibir junto con sueños que te hagan ilusión",
+      "Te mereces tantas cosas hermosas de esas que florecen en tu jardín y que se quedan en tu vida, y sí, suelo pensar seguido lo bonito que se siente el haber coincidido con vos entre tantas circunstancias, tiempos, universos, vidas y personas porque a pesar de todo lo que puede cambiar, nuestra amistad siempre es una de esos regalos que quiero cuidar eternamente. Sos mi mejor amiga y eso es algo que la distancia y los kilómetros no puede cambiar.",
+      "Espero que en esta navidad te encuentres rodeada de tranquilidad, de momentos hermosos y de amor, y claro, que el año que viene te traiga mucha más felicidad, manifestaciones cumplidas, nuevas versiones tuyas que te van a encantar, oportunidades, viajes, amor y todo eso bonito que tu corazón merece. Ojalá que algún día rompamos distancia, abrazarnos y recuperar todos esos abrazos y momentos que nos debemos, y quién sabe, pasar alguna festividad juntas. Gracias por estos 8 años de amistad, por seguir existiendo, por haber nacido y por ser parte de mi vida. Te amo de una forma en la que no puedo explicártelo con palabras y nunca dudes de lo importante y valiosa que sos para mí porque volvería a elegir en las siguientes vidas volver a conocerte una y otra vez. Con mucho amor y cariño como siempre, de Candy.",
+      "Por cierto, espero que un día logres conocer a Max que siempre me llenas el inicio con cosas de él para que se te cumpla uno de tus muchos sueños.",
+      "Ahora sí, con muchísimo amor a la mejor persona del mundo entero, te ama, Candy."
+    ]
+  },
+  {
+    clave: "songofthestars",
+    cancion: "sweetdreams.mp3",
+    titulo: "Para quien se siente como un tesoro encontrado",
+    texto: [
+      "Hay días en los que suelo pensar en todas las personas que conocí a lo largo de mi vida en la adolescencia y me parece bellísimo que sigas formando parte de mi historia incluso con el paso de los años y con la distancia que tenemos. Aunque nunca fuimos de hablar tan seguido, quiero que sepas que te tengo muchísimo cariño y que valoro de todo corazón esa forma tuya de estar siempre presente en los momentos más brillosos como los más apagados.",
+      "Si, puede que no estemos presentes en el día al día de la otra, pero contas conmigo en lo que sea y significa muchísimo para mí saber que con un solo mensaje que te envíe te vas a enfocar aún cuando estás super ocupada. Me dio muchísima ilusión cuando viniste para el concierto, tristemente no pudimos encontrarnos, pero estoy segura que la próxima vez sí se nos va a dar y podamos darnos ese abrazo pendiente.",
+      "Deseo que esta navidad esté llena de momentos hermosos, de amor, de tranquilidad, felicidad y de muchas razones para que sonrías y que el próximo año logres cumplir esos sueños y metas que te propongas. Gracias por elegir quedarte, por tu amor, por tu cariño, por las risas, las bromas, los deseos y el aliento. No importa cuántos años pasen, yo siempre voy a desearte lo mejor y a mencionarte como una de mis mejores amigas. Te amo, cece, feliz navidad."
+    ]
+  },
+  {
+    clave: "bluespring",
+    cancion: "rollercoaster.mp3",
+    titulo: "Para la mejor asistente del mundo",
+    texto: [
+      "quería aprovechar el día de hoy para recordarte lo feliz que me hace tenerte en mi vida, que tu amistad es algo que valoro y aprecio muchísimo. Me hace sonreír el pensar en cómo nos comenzamos a responder en instagram historias por causa de txt y que eso nos volvió más unidas, es muy lindo haber encontrado a alguien tan dulce y divertida como  vos.",
+      "tenes esa manera mágica de hacer que todo sea más cálido, divertido y de hacerme reír en los días más estresantes porque sos alguien que hace bien a los demás y que seguro más de una persona estaría de acuerdo si yo dijera que dan ganas de tenerte siempre cerca. Por cierto, extraño juntarme con vos para hablar sobre otomes, txt, quejarnos de soobin o simplemente disfrutar de algo juntas.",
+      "me estoy yendo de tema, pero espero que nunca dudes de lo importante que sos, de tu valor, de que no necesitas cambiar por nadie ni tampoco encajar en ningún molde porque con tus ocurrencias, personalidad hermosa, dulzura y gran corazón, ya sos más que suficiente. Espero que este día te encuentres rodeada de amor y felicidad, y que el próximo año venga lleno de sueños, risas, logros, aventuras y momentos que te hagan feliz porque te mereces todo lo lindo del mundo. Gracias por tu hermosa amistad, te extraño y te quiero muchísimo 707."
+    ]
+  },
+  {
+    clave: "napofastar",
+    cancion: "miracle.mp3",
+    titulo: "Para la estrella más brillante",
+    texto: [
+      "Muy feliz navidad, quería aprovechar a hacerte este gesto para recordarte lo feliz que me hace que nuestros caminos se hayan cruzado. Sabes que siempre me vas a recordar a una estrella brillosa porque logras iluminar más los días de quienen tienen la suerte de encontrarte, y me parece algo precioso ir descubriendo más de vos cada día.",
+      "Loli, a través de cada conversación que tenemos y de cada oportunidad que tengo de conocerte, me encariño más con vos, me dan ganas de viajar a mardel para poder abrazarte y escuchar en persona todas esas ocurrencias que pasan por esa linda cabecita tuya. Es increíble el cariño que te agarré, espero que tengas en claro que me encanta tenerte en mi vida y que espero que sigamos compartiendo más conversaciones, momentos, risas y recuerdos.",
+      "GQue esta navidad te rodee de mucha felicidad, tranquilidad, amor y calma, que nunca te falten motivos para sonreír, para ilusionarte, sueños por cumplir y personas que te recuerden lo increíble, especial y maravillosa que sos, y ojalá que el próximo año podamos compartir más momentos, incluso en persona. Gracias por ser una estrella tan preciosa en mi universo, te mando un abrazo gigante y los mejores deseos. Con mucho amor, Candy.racias por ser vos. Nunca dudes de lo especial que sos."
+    ]
+  },
+  {
+    clave: "starlost",
+    cancion: "sweetdreams.mp3",
+    titulo: "Para mi twin energética",
+    texto: [
+      "es tan bonito para mí pensar que el universo tuvo su manera de cruzar nuestro camino a través de el tarot, me parece algo mágico que a partir de intercambios, interpretaciones y todas esas veces que nos sentamos a leer las cartas mutuamente eso se convirtió en una amistad tan hermosa y que aprecio de todo corazón. Ojalá que tus amores no te estresen y sabes que siempre voy a estar para darte una mano en lo que seas que necesites.",
+      "no lo demuestro tanto, pero te tengo un cariño grandísimo y realmente agradezco al universo de haberte hallado. Sos alguien que admiro y no solamente por el conocimiento y sabiduría que compartis, también por esa amabilidad y dulzura que transmitís en el día a día. Siento que tus palabras me ayudan siempre a ver las cosas desde otra perspectiva, me ayudaste a madurar, a crecer y a entender muchas cosas de mí misma sin juzgarme, y eso es algo a lo que siempre le voy a tener gratitud.Espero que nunca pierdas esa esencia que te hace diferente y que encuentres motivos para ilusionarte incluso en los días complicados.",
+      "sos una conexión que atesoro muchísimo y que deseo seguir cultivando en mi jardín de flores por mucho tiempo más, hasta todo lo que me lo permitas para seguir regando nuestra amistad. Para esta navidad y siguiente año nuevo, deseo de todo corazón que la vida te devuelva multiplicado todo lo bonito que das, que cada uno de tus sueños encuentre su camino para hacerse realidad, que nunca te falten motivos para sonreír, para sentirte orgullosa y que estés acompañada de bendiciones y de oportunidades. Nunca olvides lo valiosa que sos y lo mucho que podes aportar en tu vida soñada, me siento afortunada de haberte conocido y espero que el próximo año sea un capítulo lleno de magia y de amor."
+    ]
+  },
+  {
+    clave: "ito",
+    cancion: "songofthestars.mp3",
+    titulo: "Para mi mejor amiga que es dulce como las mandarinas",
+    texto: [
+      "primero que nada, feliz navidad, preciosa! la verdad no sé cómo empezar la cartita, pero si quiero recordarte lo mucho que significas para mí en estas fechas (y siempre) y también de lo agradecida que estoy de tenerte de nuevo presente en mi vida. Es una locura las vueltas de la vida y las maneras en la que volvimos a encontrarnos/unirnos porque tuvimos nuestro periodo de distancia más de una vez, y al final del día, estamos acá otra vez juntas, compartiendo un pedacito de nuestras vidas.",
+      "no tenes idea lo feliz que eso me hace, me parece algo tan bonito y ser consciente que quedan tantas experiencias y momentos por compartir, recuerdos por construir, risas por tener juntas, charlas duraderas y apoyarnos mutuamente. Me gusta pensar que no importa las veces que nuestros caminos tomaron direcciones distintas, siempre el cariño regresa con un montón de experiencias nuevas por delante.",
+      "aún si la distancia nos separa por vivir en otros países y que no podamos estar presentes en la vida de la otra como a veces deseamos, quiero que sepas que siempre te llevo conmigo en mi día a día porque sos una personita muy linda y especial para mí que me da la ilusión el poder acompañarte y apoyarte en lo que seas desde donde estoy. Deseo que en esta navidad y temporada de villancicos estés rodeada de amor, que no tengas miedo de volver a ilusionarte y que puedas encontrar felicidad en las pequeñas razones de la vida, en esas pequeñas maravillas que guarda el mundo. Ojalá que el año que viene te sorprendas con cosas hermosas y que esté lleno de comienzos que te hagan feliz.",
+      "Gracias por volver a mi vida de nuevo, por permitirte volver hacia mí también y por ser mi Hueningkai de mi Beomgyu porque yo no podría formar el Beomkai con nadie que no seas vos. Te amo demasiado y sé que nos quedan muchísimos años de amistad, de experiencias, de recuerdos y de conversaciones con delirios"
+    ]
+  },
+  {
+    clave: "touchthesky",
+    cancion: "wheredoyougo.mp3",
+    titulo: "Para quien me ayudó a confiar en mí misma",
+    texto: [
+      "Hola pochoclito, aunque nuestra amistad es reciente, quiero que sepas que valoro muchísimo haberte conocido. Aportaste tanto en mi vida porque desde el principio estuviste ahí apoyándome en mi cuenta, dándome un empujoncito sin siquiera saberlo, me escuchaste cuando me abrí, me acompañaste, y quizas para vos fueron pequeños gestos, pero para mí eso significó un montón.",
+      "Gracias a vos este año lo termino rodeada de gente que valoro un montón, me ayudaste a volver a estar activa en twitter, a interactuar más y a dejar de lado la timidez, especialmente a conocer a un grupo de personas hermosas que hoy tengo la suerte de llamar amistades, es algo que quiero agradecerte.",
+      "Sos esa persona que apareció en mi vida y me abrió puertitas porque me animé a salir de mi zona de confort, asi que espero que sepas lo importante que sos para mí porque valoro tu compañía, realmente me hace feliz que hayamos coincidido y espero que nuestra amistad siga creciendo porque todavía nos quedan muchísimos momentos por compartir. Que en este día de hoy estés rodeada de amor, de felicidad y cosas bonitas, y que el próximo puedas alcanzar todos esos sueños por los que trabajas, que el universo te regrese de manera positiva todo el cariño y buena energía que le compartis a los demás. Te mando un abrazo y beso enorme, estoy esperando con ansias el día que pueda conocerte."
+    ]
+  },
+  {
+    clave: "stormis",
+    cancion: "birdofnight.mp3",
+    titulo: "Para mi compañía favorita",
+    texto: [
+      "Maycenita, me parece muy curioso lo que es encontrar a alguien con quien una logra conectar de una forma tan natural como si todo hubiese sido destinado a encontrarse o a coincidir, porque sí, es algo que me sucede con vos. Amo pasar tiempo juntas escuchando música, viendo pelis en rave, hablando y descubriendo cosas en común que tenemos ya sea en gustos musicales, series de infancia, humor o por el año de nacimiento. Siento que esos pequeños detalles y coincidencias son los que hacen que nuestra amistad se sienta especial, y aunque nos hayamos conocido este año, me encanta poder compartir esos momentos porque siento que soy yo misma y que vos también lo sos porque hay personas que tardan años en sentirse cercanas, pero en poquito tiempo lograste ocupar un espacio en mi corazón.",
+      "Algo que quiero recordarte es que no importa cuántos días grises tengas, cuántas veces las nubes te molesten y no te permitan sentir la calidez del sol, cuando sientas que las cosas no salen como vos esperabas o el mundo se vuelva pesado, podes contar conmigo, voy a estar ahí para acompañarte y mandarte un abrazo virtual. Recordá que acá hay alguien que desde la distancia te dice que no siempre tenes que estar bien, ni tener que estar feliz para hablarme porque quiero estar presente en tus días apagados, después de todo, tu amistad y persona me importa en todas tus versiones",
+      "Deseo que esta navidad te rodees de felicidad, paz, tranquilidad y amor, y que el próximo año de 2027 esté lleno de momentos hermosos en tu vida que te permitan alcanzar todas las metas que te propongas. Gracias por haberte aparecido en mi vida, espero que sigamos coincidiendo en muchas cosas, compartiendo historias, logros, creando recuerdos y descubriendo más de la otra. Con mucho aprecio, Candy."
+    ]
+  },
+  {
+    clave: "higherthanheaven",
+    cancion: "sweetdreams.mp3",
+    titulo: "En cualquier universo, siempre te voy a apreciar",
+    texto: [
+      "quien diría que un lugar gigante como es fakeland me iba a traer a una amistad tan valiosa y significativa tuya porque entre tantas personas, caminos que se cruzaron e historias, tuve la suerte de encontrarte y de poder construir con vos un vínculo especial que atesoro muchísimo. Con los años fuimos creciendo, ocupándonos y cambiando, pero saber que cuando una necesita a la otra y estar ahí prsente es algo que aprecio de todo corazón.",
+      "nuestra amistad nunca se va a medir de la cantidad de mensajes o juegos que intercambiemos, sino de los momentos en los que nos brindamos paz o apoyo a la otra incluso estando ocupadas. Nunca dudes de lo importante que sos para mí, que siempre deseo que la vida te sonría, que te trate bonito y que te rodees de personas que sepan valorar ese corazón gigante que tenes.",
+      "no importa cuántas vueltas dé la vida, las responsabilidades, distancia o universos, siempre voy a guardar un espacio en mi universo para vos. Gracias por todos estos años de amistad, por ser esa personita que terminó volviéndose en un regalo que me dejó fakeland y volvería a recorrer esos caminos para encontrarte de nuevo. Que el próximo año te acerque a todos tus sueños y que se te devuelva multiplicado todo lo bueno que entregas, y feliz navidad, por cierto! "
+    ]
+  },
+  {
+    clave: "overthemoon",
+    cancion: "sweetdreams.mp3",
+    titulo: "Gracias por existir y ser mi mejor dúo",
+    texto: [
+      "quien diría que un lugar gigante como es fakeland me iba a traer a una amistad tan valiosa y significativa tuya porque entre tantas personas, caminos que se cruzaron e historias, tuve la suerte de encontrarte y de poder construir con vos un vínculo especial que atesoro muchísimo. Si alguna vez el mundo te da la espalda, voy a darte ese abrazo que necesites y defenderte cuando sientas que nadie más lo hace, no tenes que enfrentarte a todo vos sola porque mientras me tengas en tu vida, siempre vas a tener un lugar al que volver.",
+      "gracias por todos estos años de amistad, por ser esa personita que terminó convirtiéndose en un regalo hermoso que me brindó fakeland, de las pocas cosas positivas que me pasaron ahí de hecho. Que el próximo año te acerque a todos tus sueños y que se te devuelva multiplicado todo lo bueno que entregas, y feliz navidad! y por cierto, extraño jugar en roblox con vos y ponernos al día, me debes un karaoke todavía.",
+      "Ojalá esta Navidad te regale tanta felicidad como la que merecés. Con mucho amor, Candy."
+    ]
+  },
+  {
+    clave: "cwjltma",
+    cancion: "songofthestars.mp3",
+    titulo: "Para mi más preciada amiguita",
+    texto: [
+      "¿Sabias que la canción que te dije como contraseña es mi favorita de ellos? eso ya explica lo muchísimo que significas para mí porque sos la única persona a la que compararía con lo que se siente escuchar mi canción favorita que me salvó más de una vez. Hoy quiero recordar todos esos años y lo lindo que fue verte crecer, acompañarte en cada etapa y ver como fuimos construyendo esa amistad que considero una de las más valiosas. Después de todo, crecimos juntas, aprendiendo, atravesando experiencias, alejándonos de personas, cambiando y conviertiéndonos en quienes somos hoy.",
+      "Y sí, la facultad y las responsabilidades hacen que no tengamos tanto tiempo de compartir y hablar como antes, pero lo que nunca cambia es estar ahí para la otra porque siempre encontramos la forma de estar presentes. Y con esto quiero mencionar que mi cumpleaños este año fue horrible, pero fuiste la única persona que estuvo ahí para acompañarme, quizás no te das cuenta lo mucho que significó para mí, pero lograste algo que nadie logró antes, hacere que mi cumpleaños se sintiera un día especial. De hecho me dan ganas de llorar escribiendo esto, pero me hiciste sentir tan querida y acompañada de celebrar mi existencia, es un recuerdo que de verdad siempre voy a guardar en mi corazón asi que mereces tener mi canción favorita como la contraseña de esta carta.",
+      "Te vi crecer sin darme cuenta y sin siquiera esperarlo, me dan ganas de envolverte en un abrazo y recordarte que no tenes que cargar todo vos sola, que mereces que te cuiden, te mimen, te escuchen y te hagan sentir querida, si un día necesitas algo, voy a estar ahí para vos, voy a darte lo que me pidas porque si el mundo se pone en tu contra, voy a hacer lo que esté posible a mi alcance para que no tengas que enfrentarlo sola. Por vos daría el mundo si lo pidieras y ojalá nunca dudes de tu valor. Sos alguien a quien quiero ver cumplir sus sueños, convertirse en todo lo que deseas ser, alcanzando tus metas y aplaudir tus logros. Quiero estar presente, acompañándote en tus tropiezos y seguir viendo como tu jardín de flores brota hermosamente. Que tengas una preciosa navidad y que la vida sea amable con vos, que el próximio año esté lleno de oportunidades y momentos que te hagan sentir especial.",
+      "Gracias por existir en mi vida, por acompañarme, por quedarte y por regalarme una amistad que no cambiaría por nada. Te quiero con mi alma entera, sigamos creciendo juntas, ¿dale? acompañándonos en cada etapa y sonriendo por lo que vivimos. Estoy orgullosa de vos, maguita, siempre voy a querer verte feliz y vas a tener en mí a alguien que te cuide y te desee lo mejor. Deseo con ansias conocerte y darte un gigante abrazo."
+    ]
+  },
+  {
+    clave: "poppinstar",
+    cancion: "sweetdreams.mp3",
+    titulo: "Un mensajito con cariño",
+    texto: [
+      "Hola Cami, la verdad nos conocemos hace poquitísimo, pero quería hacerte este detalle porque me caes muy bien y la verdad me emociona imaginar el día que nos juntemos en bc y podamos hablar de todo un poco porque siento que sos alguien que transmite mucha calma y que la conversación no acabaría. Me alegra mucho verte en mi inicio de twitter o en los mensajes, espero que el próximo año logremos ser más unida porque sos graciosa y más de una vez tus mensajes me alegraron un poco el día incluso si yo no decía nada. Mereces que el universo te regrese duplicado todo lo hermoso que entregas a las personas que querés, hasta a quienes no conoces por completo. Espero que nunca te falten sueños ni razones para ser feliz y que ese corazón gigante que tenes esté siempre rodeado de gente que te ame y te valore. Feliz navidad y próspero año nuevo!"
+    ]
+  },
+  {
+    clave: "oursummer",
+    cancion: "sweetdreams.mp3",
+    titulo: "Para la personita más mágica",
+    texto: [
+      "feliz navidad, liv! quiero aprovechar este día para recordarte que te agarré muchísimio cariño y que me alegra muchísimo haberte conocido. Hay personas que cargan magia con sigo mismas y conocerlas se hace una experiencia bonita, dejame decirte que vos sos una de esas. Me pareces una personita que vale la pena descubrir y conocer un poquito más, realmente sos maravillosa y espero que nadie te haga dudar de eso. Me parece muy lindo tener a alguien con quién hablar de gustos de videojuegos, nos quedan pendientes de hecho, emocionarnos por las mismas cosas, compartir el mundo pokémon y espero que todavía nos queden muchas conversaciones, intercambios y momentos de juegos por delante.",
+      "me gustaría que con el tiempo nos volvamos más unidas, conocernos mejor, porque tengo muchas ganas de seguir aprendiendo y descubriendo de esas pequeñas cosas que te hacen ser vos. También con esto quiero que sepas que podes hablarme cuando lo necesites, no importa si es para contarme de algo que te hizo feliz, una ocurrencia, desahogarte por un día pesado, necesitar compañia o solo porque querías hablar. No necesitas un motivo especial para hablarme porque estoy encantada de escucharte, ¿okey? con confianza.",
+      "deseo que para el próximo año la vida te sorprenda con experiencias hermosas, que puedas alcanzar tus metas, cumplir tus sueños y encontrar razones para sonreír. Ojalá que logres hacer vínculos que te cuidan y quieran bonito porque te lo mereces, que tengas oportunidades para crecer y momentos que te hagan sentir orgullosa. Te mereces un año lleno de magia, me alegra que hayamos coincidido. Te mando un abrazo gigante y un próspero año nuevo. Con cariño, Candy."
+    ]
+  },
+  {
+    clave: "heaven",
+    cancion: "sweetdreams.mp3",
+    titulo: "Para mi mutual favorito",
+    texto: [
+      "Hola bami! la verdad nosotros hablamos más por interacciones que por mensajes, pero no por eso iba a dejarte fuera de mi arbolito de agradecimiento. La verdad no conozco mucho sobre vos ni tampoco vos sobre mí, pero sos una personita tan dulce, con tanto cariño, carisma y me das ternura que me dan ganas de abrazarte y entregarte el mundo si lo pidieras. En este día de navidad espero que te rodee el amor, felicidad, risas, momentos y sueños, porque aún si no te conozco hace mucho, estoy segura que vale la pena conocerte y cuando mandas muchos mensajes contando de tu día es realmente interesante leer cada ocurrencia que decís. Me estoy desviando un poco, pero me alegra haberte conocido, ojalá el siguiente año hablemos más y no dejemos de interactuar, que seas feliz y que puedas alcanzar todos los sueños que te propongas, te lo mereces!"
+    ]
+  },
+  {
+    clave: "setsunahanabi",
+    cancion: "sweetdreams.mp3",
+    titulo: "Para a quien deseo ser más unida",
+    texto: [
+      "hola hermosa, la verdad que no hablamos tanto como me gustaría, asi que con esto también te estoy diciendo que me gustaría poder hablar más seguido con vos que solo tener interaciones, aunque no es una queja, solo es algo que te estoy diciendo. Me estoy desviando de lo principal, pero me alegra mucho haberme convertido en tu mutual porque sos una de las personas que más me hacen reír y que sinceramente me gusta ver en el inicio, tenes como un carisma único que estoy segura que mucha gente se pondría de acuerdo, no sé, me hace feliz saber que alguien como vos existe en la misma línea de tiempo que yo y que encima compartimos el mismo gusto por la música. A lo que voy antes de que me ponga más sensible mientras escribo esto, es que deseo que en el día de hoy estés rodeada de risas, amor y momentos preciosos, los mereces. Mi deseo es que no dejes de encontrar motivos para emocionarte hasta por las cosas pequeñas, que tengas la valentía de perseguir tus sueños, paciencia para tus procesos, y que el próximo año te trate con más calidez que este. Espero que logremos ser más unidas, feliz navidad y próspero año nuevo!"
+    ]
+  },
+  {
+    clave: "fortyonewinks",
+    cancion: "sweetdreams.mp3",
+    titulo: "Las pequeñas alegrías",
+    texto: [
+      "no te lo dije lo suficiente, pero hay gestos que nunca olvido y los tuyos son de esos que guardo con cariño, me aconsejaste muchas veces, me abriste los ojos cuando me rompieron el corazón de una forma traumática, pero que terminamos riendo con el pasar del tiempo, cuando dudaba de mí misma o cometía errores siempre estuviste ahí sin juzgarme más que un tirón de orejas, y muchas veces sentí que crecí y maduré gracias a la amistad que me brindas. Y sé que con el paso del tiempo cada una fue tomando rumbos distintos desde en fandoms hasta en intereses de vida, pero eso jamás va a borrar los recuerdos que compartimos ni va a disminuir el cariño que te sigo teniendo. Siempre vas a tener un lugarcito especial en mi corazón. Me encantaría que algún día pudiéramos conocernos en persona y no necesitas interactuarme o hablarme todos los días porque siempre voy a estar agradecida por haberte conocido en el 2019. Deseo que en esta navidad te encuentres rodeada de tranquilidad, de amor y de felicidad, y que el próximo año te traiga oportunidades hermosas que te lleven a todos esos sueños guardados que buscas cumplir, ojalá la vida te sorprenda. Mi deseo es que la vida te regale experiencias maravillosas, que nunca te falten motivos para sonreír y que siempre encuentres un lugar donde sentirte querida, que las estrellas te guíen hacia el lugar donde tu alma va a ser más feliz."
+    ]
+  },
+  {
+    clave: "moadiary",
+    cancion: "sweetdreams.mp3",
+    titulo: "Un cariño sincero",
+    texto: [
+      "No necesitás hacer nada extraordinario para merecer cariño y cosas buenas.",
+      "Tu manera de ser ya tiene un valor enorme y espero que nunca te olvides de eso.",
+      "Gracias por estar en mi vida. Te deseo todo lo lindo que todavía está por llegar."
+    ]
+  },
+  {
+    clave: "panic",
+    cancion: "sweetdreams.mp3",
+    titulo: "Una pausa para agradecer",
+    texto: [
+      "En medio de tantas cosas, quería hacer una pausa para agradecerte.",
+      "Gracias por los momentos compartidos, por las experiencias y por ser alguien a quien puedo dedicarle estas palabras.",
+      "Que la vida te sorprenda con muchísimas cosas buenas. Feliz Navidad."
+    ]
+  },
+  {
+    clave: "fairyofshampoo",
+    cancion: "sweetdreams.mp3",
+    titulo: "Que nunca te falte luz",
+    texto: [
+      "Espero que incluso en los días difíciles puedas encontrar algo pequeño que te recuerde lo hermosa que puede ser la vida.",
+      "No te compares, no te apures y no sientas que tenés que tener todo resuelto.",
+      "Te deseo tranquilidad, amor y muchísimas razones para sonreír."
+    ]
+  },
+  {
+    clave: "nicetomeetyou",
+    cancion: "sweetdreams.mp3",
+    titulo: "Un regalo de coincidencias",
+    texto: [
+      "A veces conocer a alguien termina siendo uno de esos regalos inesperados que nos da la vida.",
+      "Me alegra que nuestros caminos se hayan cruzado y que existan recuerdos que puedo guardar con cariño.",
+      "Gracias por ser parte de este pequeño universo de personas que aprecio."
+    ]
+  },
+  {
+    clave: "angelordevil",
+    cancion: "sweetdreams.mp3",
+    titulo: "Para recordarte lo mucho que valés",
+    texto: [
+      "Quiero recordarte que sos una persona valiosa, incluso cuando vos mismo no logres verlo.",
+      "No necesitás demostrarle nada al mundo para merecer cosas bonitas. Merecés cariño, respeto y tranquilidad.",
+      "Ojalá nunca te falten personas que te lo recuerden."
+    ]
+  },
+  {
+    clave: "skippinstones",
+    cancion: "sweetdreams.mp3",
+    titulo: "Un pedacito de Navidad",
+    texto: [
+      "Esta carta es una pequeña manera de agradecerte por haber formado parte de mi año.",
+      "Espero que sigamos acumulando momentos, recuerdos y motivos para reírnos.",
+      "Te deseo una Navidad hermosa y un año lleno de nuevas aventuras."
+    ]
+  },
+  {
+    clave: "runaway",
+    cancion: "miracle.mp3",
+    titulo: "Mi queridísima amiga de la infancia",
+    texto: [
+      "Primero que nada, feliz navidad, hermosa! en esta fecha especial no quería dejar pasar la oportunidad de recordarte lo importante que sos para mí. Aunque ya no nos veamos seguido como solíamos hacerlo antes, quiero que sepas que guardo y atesoro con muchísimo cariño todos los recuerdos que construimos juntas porque hay momentos de nuestra infancia que sin importar cuánto tiempo pase, siempre los voy a llevar conmigo con una sonrisa.",
+      "Me da ternura recordar lo que vivimos, las pijamadas, risas, aventuras, tonterías, delirios y todo eso que en su momento era simple, pero que hoy que estoy más grande significa muchísimo porque siempre fuiste una amiga tan pura conmigo y me parece tan bonito tener la suerte de crecer compartiendo una parte de nuestras vidas. ¿Tenes idea lo mucho que te adoro aún con todos estos años que pasaron?",
+      "Y sé que el tiempo pasa volando, que cada una va tomando y formando su propio camino, que la vida hace que nos encontremos menos, pero nunca quiero que confundas el silencio y la distancia con falta de cariño porque aunque no estemos presentes en el día a día, siempre tenes un lugarcito especial en mi corazón. Que sepas que siempre que me necesites voy a estar ahí para vos, no importa la hora que sea, cúando fue la última vez que hablamos o que tan ocupada yo esté porque si alguna vez necesitas una mano, un abrazo, una salida o alguien que te escuche, podes buscarme.",
+      "Te prometo que te voy a acompañar y a correr hacia vos en el primer llamado que hagas porque nunca vas a tener que sentirte sola si puedo hacer algo para acompañarte en esos momentos. Desde el fondo de mi corazón, deseo que esta navidad estés rodeada de amor, que tengas momentos para sonreír y que no te falten las personas que te quieran y que te cuidan bonito porque mereces todo lo bueno que existe.",
+      "Vicky, gracias por haber sido parte de mi infancia y por seguir siendo una personita especial en mi historia, ojalá que la vida nos regale recuerdos juntas y que siempre tengas algo bonito para contarme. Te quiero muchísimo y siempre estoy atesorando esa amistad que empezó cuando éramos chiquitas mientras escribíamos en el libro nuestros sueños, todavía nos faltan hojas que llenar!! Feliz navidad y próspero año nuevo, siempre te estoy deseando lo mejor."
+    ]
+  },
+  {
+    clave: "deepdown",
+    cancion: "sweetdreams.mp3",
+    titulo: "La última carta para alguien muy especial para mí",
+    texto: [
+      "no quería pasar este tiempo de festejo y gratitud sin recordarte lo muchísimo que te aprecio y lo agradecida que estoy de que la vida nos alla cruzado por 2019. Pasó tanto tiempo desde entonces y tantas cosas que vivimos entre las conversaciones y los recuerdos que fuimos construyendo algo juntas. Atesoro muchísimo los momentos en los que estuviste conmigo, me acompañaste cuando me rompieron el corazón, me abriste los ojos, me apoyaste, me defendiste, y cuando sentía que las cosas se desmoronaban, estuviste siempre ahí, escuchándome con paciencia y aconsejándome.",
+      "y sé que con el paso del tiempo cada una fue tomando rumbos distintos desde fandoms hasta en intereses de vida, pero eso jamás va a borrar los recuerdos que compartimos ni va a disminuir el cariño que te sigo teniendo. Siempre vas a tener un lugarcito especial en mi corazón. Me encantaría que algún día pudiéramos conocernos en persona como lo habías intentado varias veces, se que vamos a lograr coincidir en una de esas porque realmente quiero conocer a quien más de una vez me brindó la mano junto a una bellísima amistad, de verdad tengo muy grabado los momentos en los que más me ayudaste porque significó muchísimo para mí y eso habla de la hermosa persona que sos.",
+      "no necesitas interactuarme o hablarme todos los días porque siempre voy a estar agradecida por haberte conocido en el 2019, mis años no hubieran sido los mismos, me alegró de hecho haberte encontrado de nuevo cuando recuperé mi cuenta vieja porque me preguntaba qué era de tu vida y me alegra ver que vas cumpliendo tus sueños de a poco, te lo mereces por completo. Deseo que en esta navidad te encuentres rodeada de tranquilidad, de amor y de felicidad, y que el próximo año te traiga oportunidades hermosas que te lleven a todos esos sueños guardados que buscas cumplir, ojalá la vida te sorprenda. Mi deseo para tu próximo año es que la vida te regale experiencias maravillosas, que nunca te falten motivos para sonreír y que siempre encuentres un lugar donde sentirte querida, que las estrellas te guíen hacia el lugar donde tu alma va a ser más feliz."
+    ]
+  }
+];
+
+
+// ============================================
+// FUNCIONAMIENTO DE LOS SOBRES
+// ============================================
+
+const $ = selector => document.querySelector(selector);
+
+const grid = $("#grid");
+const ov = $("#ov");
+const pass = $("#pass");
+const error = $("#error");
+const passwordScreen = $("#passwordScreen");
+const letter = $("#letter");
+
+let sobreActual = null;
+let audioActual = null;
+let abiertos = new Set();
+let advertencias = 0;
+// MODO DE PRUEBA
+const MODO_PRUEBA = false;
+
+// Recordar qué sobre eligió la persona.
+// Se conserva aunque cierre o recargue la página.
+const LLAVE_BLOQUEO = "navidad_sobre_permitido_v1";
+
+let sobrePermitido = null;
+
+try {
+  const guardado = localStorage.getItem(LLAVE_BLOQUEO);
+  if (guardado !== null) {
+    const numero = Number(guardado);
+    if (Number.isInteger(numero) && numero >= 0 && numero < 25) {
+      sobrePermitido = numero;
+    }
+  }
+} catch (e) {
+  console.warn("No se pudo guardar el bloqueo.");
+}
+
+// Mensajes para quienes intenten abrir otro sobre.
+const MENSAJES_BROMA = [
+  "🚨 ¡ALTO AHÍ! Ese no es tu sobre. Estoy observando tus movimientos... 👀",
+  "¿Intentando espiar? Tengo un registro de tus travesuras. 🎄",
+  "ÚLTIMO AVISO. No me obligues a sacar tu nombre del árbol virtual.",
+  "Candy ha sido notificada. Tu permanencia en el árbol está en peligro. 🎅"
+];
+
+function mostrarBroma() {
+  const indice = Math.min(
+    advertencias,
+    MENSAJES_BROMA.length - 1
+  );
+
+  alert(MENSAJES_BROMA[indice]);
+  advertencias++;
+}
+
+// Actualizar contador.
+function actualizarProgreso() {
+  $("#count").textContent =
+    `${abiertos.size} de 25 cartas abiertas`;
+
+  $("#pbar").style.width =
+    `${abiertos.size / 25 * 100}%`;
+}
+
+// Crear cada sobre.
+function crearSobre(numero) {
+  const boton = document.createElement("button");
+
+  boton.type = "button";
+  boton.className = `slot c${numero}`;
+
+  if (numero === 25) {
+    boton.classList.add("big");
+  }
+
+  boton.setAttribute(
+    "aria-label",
+    `Sobre de color número ${numero}`
+  );
+
+  boton.innerHTML = `
+    <div class="env">
+      <div class="back"></div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+      <div class="num">${numero}</div>
+    </div>
+  `;
+
+  boton.addEventListener("click", () => {
+
+    // Si ya eligió otro sobre, mostrar advertencia.
+    if (
+  !MODO_PRUEBA &&
+  sobrePermitido !== null &&
+  sobrePermitido !== numero - 1
+) {
+  mostrarBroma();
+  return;
+}
+
+    sobreActual = numero - 1;
+
+    pass.value = "";
+    error.textContent = "";
+
+    passwordScreen.style.display = "block";
+    letter.classList.remove("show");
+
+    ov.classList.add("on");
+
+    setTimeout(() => pass.focus(), 100);
+  });
+
+  grid.appendChild(boton);
+}
+
+// Mostrar la carta correspondiente.
+function mostrarCarta(indice) {
+  const carta = CARTAS[indice];
+
+  passwordScreen.style.display = "none";
+  letter.classList.add("show");
+
+  $("#date").textContent =
+    `Sobre ${indice + 1} · Navidad`;
+
+  $("#title").textContent = carta.titulo;
+
+  const contenido = $("#body");
+  contenido.innerHTML = "";
+
+  carta.texto.forEach(parrafo => {
+    const p = document.createElement("p");
+    p.textContent = parrafo;
+    contenido.appendChild(p);
+  });
+
+  $("#signature").textContent =
+    "Con cariño, Candy 💗";
+
+  // Bloquear los otros 24 sobres.
+  if (sobrePermitido === null) {
+    sobrePermitido = indice;
+
+    try {
+      localStorage.setItem(
+        LLAVE_BLOQUEO,
+        String(indice)
+      );
+    } catch (e) {
+      console.warn("No se pudo guardar el bloqueo.");
+    }
+  }
+
+  abiertos.add(indice + 1);
+  actualizarProgreso();
+
+  // Detener cualquier canción anterior.
+  if (audioActual) {
+    audioActual.pause();
+    audioActual.currentTime = 0;
+  }
+
+  // Reproducir la canción asignada a esta carta.
+  audioActual = new Audio(carta.cancion);
+  audioActual.volume = 0.7;
+
+  audioActual.play().catch(() => {
+    console.log(
+      "El navegador no permitió reproducir la canción."
+    );
+  });
+}
+
+// Comprobar contraseña.
+function verificarContraseña() {
+  if (sobreActual === null) return;
+
+  // Comprobar que no esté intentando abrir otro sobre.
+  if (
+  !MODO_PRUEBA &&
+  sobrePermitido !== null &&
+  sobrePermitido !== sobreActual
+) {
+  cerrarVentana();
+  mostrarBroma();
+  return;
+}
+  const introducida = pass.value.trim().toLowerCase();
+  const carta = CARTAS[sobreActual];
+
+  if (introducida === carta.clave.toLowerCase()) {
+    error.textContent = "";
+    mostrarCarta(sobreActual);
+  } else {
+    error.textContent =
+      "Esa contraseña no es correcta. ¿Probas de nuevo? No te apures, no se va a borrar tu carta 💗";
+
+    pass.value = "";
+    pass.focus();
+  }
+}
+
+// Botón de desbloqueo.
+$("#unlock").addEventListener(
+  "click",
+  verificarContraseña
+);
+
+// Permitir presionar Enter.
+pass.addEventListener("keydown", evento => {
+  if (evento.key === "Enter") {
+    verificarContraseña();
+  }
+});
+
+// Cerrar ventana.
+function cerrarVentana() {
+  ov.classList.remove("on");
+  letter.classList.remove("show");
+
+  passwordScreen.style.display = "block";
+
+  pass.value = "";
+  error.textContent = "";
+
+  sobreActual = null;
+
+  if (audioActual) {
+    audioActual.pause();
+    audioActual.currentTime = 0;
+    audioActual = null;
+  }
+}
+
+$("#cancel").addEventListener(
+  "click",
+  cerrarVentana
+);
+
+$("#close").addEventListener(
+  "click",
+  cerrarVentana
+);
+
+ov.addEventListener("click", evento => {
+  if (evento.target === ov) {
+    cerrarVentana();
+  }
+});
+
+// Cerrar con Escape.
+document.addEventListener("keydown", evento => {
+  if (
+    evento.key === "Escape" &&
+    ov.classList.contains("on")
+  ) {
+    cerrarVentana();
+  }
+});
+
+// ============================================
+// INICIAR CALENDARIO
+// ============================================
+
+for (let numero = 1; numero <= 25; numero++) {
+  crearSobre(numero);
+}
+
+actualizarProgreso();
+</script>
+</body>
+</html>
